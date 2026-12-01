@@ -34,7 +34,6 @@ class BrewBubblesTempUnitSelect(
 ):
     _attr_name = "Temperature Unit"
     _attr_entity_category = EntityCategory.CONFIG
-    _attr_options = [TEMP_C, TEMP_F]
     _attr_translation_key = "temp_unit"
 
     def __init__(
@@ -46,6 +45,7 @@ class BrewBubblesTempUnitSelect(
         super().__init__(coordinator)
         self._entry = entry
         self._client = client
+        self._attr_options = [TEMP_C, TEMP_F]
         self._attr_unique_id = f"{self._hostname}_temp_unit"
 
     @property
