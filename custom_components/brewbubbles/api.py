@@ -64,6 +64,14 @@ class BrewBubblesClient:
                     data = await resp.json(content_type=None)
         except asyncio.TimeoutError as err:
             raise BrewBubblesCannotConnect("Timeout connecting to device") from err
+        except aiohttp.ClientResponseError as err:
+            if err.status == 404:
+                # Reachable, but not the Brew Bubbles 2.x API (for example a
+                # board running the ESPHome firmware).
+                raise BrewBubblesInvalidResponse(
+                    f"{path} not found; not a Brew Bubbles 2.x device"
+                ) from err
+            raise BrewBubblesCannotConnect(str(err)) from err
         except aiohttp.ClientError as err:
             raise BrewBubblesCannotConnect(str(err)) from err
         except json.JSONDecodeError as err:

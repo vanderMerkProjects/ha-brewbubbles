@@ -28,6 +28,22 @@ Custom integration for the [Brew Bubbles](https://github.com/lbussy/brew-bubbles
 
 ---
 
+## Boards running the ESPHome firmware
+
+This integration talks to the HTTP API of the Brew Bubbles 2.x firmware. Boards flashed with the [Brew Bubbles ESPHome configuration](https://github.com/Andriesmenze/brew-bubbles-esphome/tree/main/esphome) don't have that API. Home Assistant adds them through its built-in **ESPHome** integration, which covers everything this integration provides:
+
+| This integration | ESPHome firmware |
+|------------------|------------------|
+| Bubbles per Minute | Bubbles per Minute (same 15-reading average, `bubbles/min`) |
+| Vessel / Ambient Temperature | Vessel / Ambient Temperature (°C) |
+| Temperature Unit select | Not needed: Home Assistant converts °C to your unit system or a per-entity unit |
+| Firmware update entity | ESPHome update entities, when the ESPHome Device Builder add-on manages the board |
+| — | Bubbles per Minute (last minute), Total Bubbles, temperature offsets, Wi-Fi signal, restart button |
+
+When you move a board to ESPHome, delete its entry here and rename the new ESPHome entities to the old entity IDs to keep their history and automations. If you try to add an ESPHome board here, setup stops with an "unexpected response" error.
+
+---
+
 ## Requirements
 
 - Home Assistant **2024.6** or later
