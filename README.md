@@ -40,7 +40,13 @@ This integration talks to the HTTP API of the Brew Bubbles 2.x firmware. Boards 
 | Firmware update entity | ESPHome update entities, when the ESPHome Device Builder add-on manages the board |
 | — | Bubbles per Minute (last minute), Total Bubbles, temperature offsets, Wi-Fi signal, restart button |
 
-When you move a board to ESPHome, delete its entry here and rename the new ESPHome entities to the old entity IDs to keep their history and automations. If you try to add an ESPHome board here, setup stops with an "unexpected response" error.
+When you move a board to ESPHome:
+
+- Delete its entry here, then rename the new ESPHome entities to the old entity IDs. History and automations that refer to those entity IDs carry on.
+- Automations that use device triggers, conditions or actions refer to the old device and need to be pointed at the new ESPHome device.
+- The Temperature Unit select has no ESPHome counterpart. Update or remove automations that use it.
+
+If you try to add an ESPHome board here, setup stops with an "unexpected response" error. A board with no web server on port 80 gives a "failed to connect" error instead.
 
 ---
 
