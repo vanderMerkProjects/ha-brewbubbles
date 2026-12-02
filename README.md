@@ -30,7 +30,7 @@ Custom integration for the [Brew Bubbles](https://github.com/lbussy/brew-bubbles
 
 ## Boards running the ESPHome firmware
 
-This integration talks to the HTTP API of the Brew Bubbles 2.x firmware. Boards flashed with the [Brew Bubbles ESPHome configuration](https://github.com/Andriesmenze/brew-bubbles-esphome/tree/main/esphome) don't have that API. Home Assistant adds them through its built-in **ESPHome** integration, which covers everything this integration provides:
+This integration talks to the HTTP API of the Brew Bubbles 2.x firmware. Boards flashed with the [Brew Bubbles ESPHome configuration](https://github.com/vanderMerkProjects/brew-bubbles-esphome/tree/main/esphome) don't have that API. Home Assistant adds them through its built-in **ESPHome** integration, which covers everything this integration provides:
 
 | This integration | ESPHome firmware |
 |------------------|------------------|
