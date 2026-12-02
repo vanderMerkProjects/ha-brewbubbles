@@ -28,6 +28,29 @@ Custom integration for the [Brew Bubbles](https://github.com/lbussy/brew-bubbles
 
 ---
 
+## Boards running the ESPHome firmware
+
+This integration talks to the HTTP API of the Brew Bubbles 2.x firmware. Boards flashed with the [Brew Bubbles ESPHome configuration](https://github.com/Andriesmenze/brew-bubbles-esphome/tree/main/esphome) don't have that API. Home Assistant adds them through its built-in **ESPHome** integration, which covers everything this integration provides:
+
+| This integration | ESPHome firmware |
+|------------------|------------------|
+| Bubbles per Minute | Bubbles per Minute (same 15-reading average, `bubbles/min`) |
+| Vessel / Ambient Temperature | Vessel / Ambient Temperature (°C) |
+| Temperature Unit select | Not needed: Home Assistant converts °C to your unit system or a per-entity unit |
+| Firmware update entity | ESPHome update entities, when the ESPHome Device Builder add-on manages the board |
+| — | Bubbles per Minute (last minute), Total Bubbles, temperature offsets, Wi-Fi signal, restart button |
+
+When you move a board to ESPHome:
+
+- Delete its entry here, then rename the new ESPHome entities to the old entity IDs. History and automations that refer to those entity IDs carry on.
+- Automations that use device triggers, conditions or actions refer to the old device and need to be pointed at the new ESPHome device.
+- The Temperature Unit select has no ESPHome counterpart. Update or remove automations that use it.
+- The replacement firmware update entity exists only when the ESPHome Device Builder add-on manages the board, and Home Assistant 2024.7 and later create it disabled. Enable it if it is disabled, then rename it to the old entity ID, so automations that use the old update entity keep working.
+
+If you try to add an ESPHome board here, setup stops with an "unexpected response" error. A board with no web server on port 80 gives a "failed to connect" error instead.
+
+---
+
 ## Requirements
 
 - Home Assistant **2024.6** or later

@@ -14,8 +14,7 @@ def _sanitize_host(raw: str) -> str:
     """Strip accidental protocol prefixes and trailing slashes."""
     host = raw.strip()
     for prefix in ("https://", "http://"):
-        if host.startswith(prefix):
-            host = host[len(prefix) :]
+        host = host.removeprefix(prefix)
     return host.rstrip("/")
 
 

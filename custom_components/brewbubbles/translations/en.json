@@ -24,7 +24,7 @@
     },
     "error": {
       "cannot_connect": "Failed to connect to the device. Check the address and try again.",
-      "invalid_response": "Device did not return an expected Brew Bubbles response.",
+      "invalid_response": "Device did not return an expected Brew Bubbles response. If this board runs the Brew Bubbles ESPHome firmware, add it through the ESPHome integration instead.",
       "unknown": "An unexpected error occurred. Check the Home Assistant logs for details."
     },
     "abort": {
