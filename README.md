@@ -7,7 +7,9 @@
 [![Hassfest](https://github.com/vandermerkprojects/ha-brewbubbles/actions/workflows/hassfest.yml/badge.svg)](https://github.com/vandermerkprojects/ha-brewbubbles/actions/workflows/hassfest.yml)
 [![Lint](https://github.com/vandermerkprojects/ha-brewbubbles/actions/workflows/lint.yml/badge.svg)](https://github.com/vandermerkprojects/ha-brewbubbles/actions/workflows/lint.yml)
 
-Custom integration for the [Brew Bubbles](https://github.com/lbussy/brew-bubbles) fermentation activity monitor by Lee Bussy. Exposes your Brew Bubbles device as a fully featured Home Assistant device with sensors, a temperature-unit selector, and OTA firmware updates — no YAML required.
+> **Running the ESPHome firmware?** Boards flashed with [brew-bubbles-esphome](https://github.com/vanderMerkProjects/brew-bubbles-esphome), the ESPHome firmware for Brew Bubbles, don't need this integration. Add them through Home Assistant's built-in ESPHome integration instead; see [Boards running the ESPHome firmware](#boards-running-the-esphome-firmware).
+
+Custom integration for the [Brew Bubbles](https://github.com/lbussy/brew-bubbles) fermentation activity monitor by Lee Bussy. Exposes a Brew Bubbles device running the original 2.x firmware as a fully featured Home Assistant device with sensors, a temperature-unit selector, and OTA firmware updates — no YAML required.
 
 ---
 
@@ -30,7 +32,7 @@ Custom integration for the [Brew Bubbles](https://github.com/lbussy/brew-bubbles
 
 ## Boards running the ESPHome firmware
 
-This integration talks to the HTTP API of the Brew Bubbles 2.x firmware. Boards flashed with the [Brew Bubbles ESPHome configuration](https://github.com/vanderMerkProjects/brew-bubbles-esphome/tree/main/esphome) don't have that API. Home Assistant adds them through its built-in **ESPHome** integration, which covers everything this integration provides:
+This integration talks to the HTTP API of the Brew Bubbles 2.x firmware; 2.2.3 is its final release. Boards flashed with the [Brew Bubbles ESPHome configuration](https://github.com/vanderMerkProjects/brew-bubbles-esphome/tree/main/esphome) don't have that API. Home Assistant adds them through its built-in **ESPHome** integration, which covers everything this integration provides:
 
 | This integration | ESPHome firmware |
 |------------------|------------------|
@@ -54,7 +56,7 @@ If you try to add an ESPHome board here, setup stops with an "unexpected respons
 ## Requirements
 
 - Home Assistant **2024.6** or later
-- Brew Bubbles firmware running on your local network
+- A Brew Bubbles device running the original 2.x firmware on your local network (for the ESPHome firmware, see [above](#boards-running-the-esphome-firmware))
 - The device must be reachable from the HA host by IP address or hostname
 
 ---
@@ -92,7 +94,7 @@ No YAML configuration is required. To update the device address later, go to **S
 
 ### Bubbles per Minute (BPM)
 
-Reports the raw bubble count from the device, polled every 60 seconds. For long-term trend analysis consider pairing this with a [Statistics sensor](https://www.home-assistant.io/integrations/statistics/) or smoothing in Grafana / InfluxDB.
+Reports the device's bubbles-per-minute value, the average of its last 15 one-minute readings, polled every 60 seconds. For long-term trend analysis consider pairing this with a [Statistics sensor](https://www.home-assistant.io/integrations/statistics/) or smoothing in Grafana / InfluxDB.
 
 ### Vessel & Ambient Temperature
 
@@ -104,7 +106,7 @@ Temperature units (°C / °F) follow the device setting and can be changed via t
 
 ## Firmware updates
 
-When a newer Brew Bubbles firmware is published to [GitHub Releases](https://github.com/lbussy/brew-bubbles/releases), the **Firmware** update entity will indicate an update is available. Triggering the install from HA sends an OTA request to the device — the device downloads and flashes the new firmware automatically.
+When a newer Brew Bubbles firmware is published to [GitHub Releases](https://github.com/lbussy/brew-bubbles/releases), the **Firmware** update entity will indicate an update is available. 2.2.3 is the final upstream release, so a device on 2.2.3 shows as up to date. Triggering the install from HA sends an OTA request to the device — the device downloads and flashes the new firmware automatically.
 
 > **Note:** The device must have internet access for the OTA download to succeed.
 
