@@ -45,7 +45,7 @@ When you move a board to ESPHome:
 - Delete its entry here, then rename the new ESPHome entities to the old entity IDs. History and automations that refer to those entity IDs carry on.
 - Automations that use device triggers, conditions or actions refer to the old device and need to be pointed at the new ESPHome device.
 - The Temperature Unit select has no ESPHome counterpart. Update or remove automations that use it.
-- The replacement firmware update entity exists only when the ESPHome Device Builder add-on manages the board, and Home Assistant creates it disabled. Enable it before renaming it to the old entity ID, so automations that use the old update entity keep working.
+- The replacement firmware update entity exists only when the ESPHome Device Builder add-on manages the board, and Home Assistant 2024.7 and later create it disabled. Enable it if it is disabled, then rename it to the old entity ID, so automations that use the old update entity keep working.
 
 If you try to add an ESPHome board here, setup stops with an "unexpected response" error. A board with no web server on port 80 gives a "failed to connect" error instead.
 
