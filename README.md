@@ -7,7 +7,7 @@
 [![Hassfest](https://github.com/vandermerkprojects/ha-brewbubbles/actions/workflows/hassfest.yml/badge.svg)](https://github.com/vandermerkprojects/ha-brewbubbles/actions/workflows/hassfest.yml)
 [![Lint](https://github.com/vandermerkprojects/ha-brewbubbles/actions/workflows/lint.yml/badge.svg)](https://github.com/vandermerkprojects/ha-brewbubbles/actions/workflows/lint.yml)
 
-> **Running the ESPHome firmware?** Boards flashed with [brew-bubbles-esphome](https://github.com/vanderMerkProjects/brew-bubbles-esphome), the ESPHome fork of Brew Bubbles, don't need this integration. Add them through Home Assistant's built-in ESPHome integration instead; see [Boards running the ESPHome firmware](#boards-running-the-esphome-firmware).
+> **Running the ESPHome firmware?** Boards flashed with [brew-bubbles-esphome](https://github.com/vanderMerkProjects/brew-bubbles-esphome), the ESPHome firmware for Brew Bubbles, don't need this integration. Add them through Home Assistant's built-in ESPHome integration instead; see [Boards running the ESPHome firmware](#boards-running-the-esphome-firmware).
 
 Custom integration for the [Brew Bubbles](https://github.com/lbussy/brew-bubbles) fermentation activity monitor by Lee Bussy. Exposes a Brew Bubbles device running the original 2.x firmware as a fully featured Home Assistant device with sensors, a temperature-unit selector, and OTA firmware updates — no YAML required.
 
