@@ -9,8 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - During setup and polling, a device that answers with HTTP 401 or 404 (for example a board running the Brew Bubbles ESPHome firmware) is reported as an unexpected response instead of a connection failure, and the setup error mentions the ESPHome integration. The OTA and temperature-unit requests are unchanged.
-- README explains how boards running the ESPHome firmware map to Home Assistant's ESPHome integration.
-- README says up front that the integration is for the original 2.x firmware, points ESPHome boards to the ESPHome integration, and describes the Bubbles per Minute value as the device's 15-reading average.
+- README says up front that the integration is for the original 2.x firmware, explains how boards running the ESPHome firmware map to Home Assistant's ESPHome integration, and describes the Bubbles per Minute value as the device's 15-reading average.
 
 ## [0.2.0] - 2025-05-11
 
